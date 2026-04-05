@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}MetallurgyStudy{% endblock %}</title>
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <!-- Custom CSS -->
+  <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet" />
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top" id="mainNav">
+  <div class="container-fluid px-3">
+    <a class="navbar-brand d-flex align-items-center gap-2" href="{{ url_for('index') }}">
+      <div class="brand-icon">
+        <i class="fa-solid fa-atom"></i>
+      </div>
+      <span class="brand-text">MetallurgyStudy</span>
+    </a>
+
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav me-auto ms-3 gap-1">
+        <li class="nav-item">
+          <a class="nav-link {% if request.endpoint == 'index' %}active{% endif %}"
+             href="{{ url_for('index') }}">
+            <i class="fa-solid fa-house me-1"></i>Home
+          </a>
+        </li>
+
+        <!-- Study Guide Dropdown -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle {% if request.endpoint == 'study_guide' %}active{% endif %}"
+             href="#" data-bs-toggle="dropdown">
+            <i class="fa-solid fa-book-open me-1"></i>Study Guide
+          </a>
+          <ul class="dropdown-menu dropdown-menu-dark">
+            <li><a class="dropdown-item" href="{{ url_for('study_guide', year=1) }}">
+              <span class="badge me-2" style="background:#27ae60">Y1</span>Foundations
+            </a></li>
+            <li><a class="dropdown-item" href="{{ url_for('study_guide', year=2) }}">
+              <span class="badge me-2" style="background:#2980b9">Y2</span>Core Engineering
+            </a></li>
+            <li><a class="dropdown-item" href="{{ url_for('study_guide', year=3) }}">
+              <span class="badge me-2" style="background:#8e44ad">Y3</span>Applied Metallurgy
+            </a></li>
+            <li><a class="dropdown-item" href="{{ url_for('study_guide', year=4) }}">
+              <span class="badge me-2" style="background:#c0392b">Y4</span>Advanced & Industry
+            </a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link {% if request.endpoint == 'quiz' %}active{% endif %}"
+             href="{{ url_for('quiz') }}">
+            <i class="fa-solid fa-circle-question me-1"></i>Quiz
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link {% if request.endpoint == 'diagrams' %}active{% endif %}"
+             href="{{ url_for('diagrams') }}">
+            <i class="fa-solid fa-diagram-project me-1"></i>Diagrams
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link {% if request.endpoint == 'notes' %}active{% endif %}"
+             href="{{ url_for('notes') }}">
+            <i class="fa-solid fa-file-lines me-1"></i>My Notes
+          </a>
+        </li>
+      </ul>
+
+      <!-- Quick formula search badge -->
+      <div class="d-none d-lg-flex align-items-center gap-2">
+        <span class="nav-formula-badge">
+          <i class="fa-solid fa-flask-vial me-1"></i>ΔG = ΔH − TΔS
+        </span>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Flash messages -->
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <div class="container-fluid px-3 pt-3" style="max-width:900px; margin:auto;">
+      {% for category, message in messages %}
+        <div class="alert alert-{{ 'danger' if category == 'error' else 'success' }} alert-dismissible fade show" role="alert">
+          <i class="fa-solid fa-{{ 'triangle-exclamation' if category == 'error' else 'circle-check' }} me-2"></i>
+          {{ message }}
+          <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}
+
+<!-- Page Content -->
+<main>
+  {% block content %}{% endblock %}
+</main>
+
+<!-- Footer -->
+<footer class="footer mt-auto">
+  <div class="container-fluid px-4">
+    <div class="row align-items-center">
+      <div class="col-md-6 text-center text-md-start mb-2 mb-md-0">
+        <span class="footer-brand">
+          <i class="fa-solid fa-atom me-1"></i>MetallurgyStudy
+        </span>
+        <span class="footer-tagline ms-2">— Your personal metallurgy & chem eng companion</span>
+      </div>
+      <div class="col-md-6 text-center text-md-end">
+        <a href="{{ url_for('study_guide', year=1) }}" class="footer-link me-3">Study</a>
+        <a href="{{ url_for('quiz') }}" class="footer-link me-3">Quiz</a>
+        <a href="{{ url_for('diagrams') }}" class="footer-link me-3">Diagrams</a>
+        <a href="{{ url_for('notes') }}" class="footer-link">Notes</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Custom JS -->
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+{% block extra_scripts %}{% endblock %}
+</body>
+</html>

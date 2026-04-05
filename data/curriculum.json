@@ -1,0 +1,538 @@
+{
+  "years": {
+    "1": {
+      "title": "Year 1: Foundations",
+      "subtitle": "Build the base — chemistry, physics, crystal structures",
+      "color": "#27ae60",
+      "icon": "fa-atom",
+      "topics": [
+        {
+          "id": "y1-t1",
+          "title": "Atomic Structure & Bonding",
+          "weeks": "Weeks 1–3",
+          "field": "Metallurgy & Chem Eng",
+          "description": "Everything in materials science starts here. Atoms, electrons, and how they bond together determine every property a metal or material will have — its strength, conductivity, melting point, and reactivity.",
+          "subtopics": [
+            "Atomic number, mass number, isotopes",
+            "Electron configuration and orbital theory",
+            "Metallic bonding — the electron sea model",
+            "Ionic and covalent bonding in ceramics/polymers",
+            "Van der Waals forces",
+            "Electronegativity and bond polarity"
+          ],
+          "key_concepts": [
+            "Metals bond via a 'sea of electrons' — free electrons that can move, explaining conductivity",
+            "Stronger metallic bonds → higher melting point (e.g. tungsten 3422°C vs sodium 98°C)",
+            "Electron configuration determines oxidation states (important for corrosion & reactions)",
+            "The periodic table groups elements by bonding behaviour and reactivity"
+          ],
+          "study_tips": "Draw electron dot diagrams for the first 20 elements from memory. Understand WHY iron is magnetic — it relates to unpaired electrons in its d-orbitals.",
+          "related_diagrams": ["crystal-structures"]
+        },
+        {
+          "id": "y1-t2",
+          "title": "Crystal Structures in Metals",
+          "weeks": "Weeks 3–6",
+          "field": "Metallurgy",
+          "description": "Most engineering metals are crystalline — their atoms are arranged in repeating 3D patterns called lattices. The type of crystal structure directly affects how a metal deforms, how strong it is, and whether it can be shaped easily.",
+          "subtopics": [
+            "Unit cells: BCC, FCC, HCP",
+            "Lattice parameters and atomic packing factor (APF)",
+            "Miller indices for planes and directions",
+            "Slip systems and plastic deformation",
+            "Crystal defects: point defects, dislocations, grain boundaries",
+            "Polycrystalline materials and grain structure"
+          ],
+          "key_concepts": [
+            "BCC (Body-Centred Cubic): Fe at room temp, Cr, W. Less dense packing (APF=0.68), stronger but less ductile",
+            "FCC (Face-Centred Cubic): Al, Cu, austenitic steel. Denser (APF=0.74), more ductile — more slip systems",
+            "HCP (Hexagonal Close-Packed): Ti, Zn, Mg. Same APF as FCC but fewer slip systems → less ductile",
+            "Dislocations are why metals deform at stresses far below theoretical — they move through the lattice",
+            "Grain boundaries are regions of disorder between crystals — they impede dislocation movement → harder metal"
+          ],
+          "study_tips": "Build mental 3D models. The FCC structure has 12 slip systems (4 planes × 3 directions) which is why copper and aluminium are so easy to draw into wire.",
+          "related_diagrams": ["crystal-structures"]
+        },
+        {
+          "id": "y1-t3",
+          "title": "Introduction to Thermodynamics",
+          "weeks": "Weeks 6–9",
+          "field": "Metallurgy & Chem Eng",
+          "description": "Thermodynamics tells us what reactions and phase changes are possible and in what direction they will go. It is the governing framework for understanding smelting, refining, heat treatment, and virtually every industrial process.",
+          "subtopics": [
+            "The four laws of thermodynamics",
+            "Internal energy, enthalpy (H), entropy (S)",
+            "Gibbs free energy: ΔG = ΔH - TΔS",
+            "Standard enthalpies of formation",
+            "Ellingham diagram for metal oxide stability",
+            "Heat capacity, specific heat, latent heat"
+          ],
+          "key_concepts": [
+            "ΔG < 0: spontaneous reaction. ΔG > 0: non-spontaneous. ΔG = 0: equilibrium",
+            "The Ellingham diagram shows which metals can reduce which oxides — fundamental to smelting",
+            "High temperature favours reactions with positive ΔS (entropy increase)",
+            "Latent heat of fusion: energy absorbed/released during melting/solidification with NO temperature change"
+          ],
+          "study_tips": "The Ellingham diagram is one of the most important tools in extractive metallurgy. Learn to read it — the lower a metal oxide line, the more stable the oxide and the harder the metal is to reduce.",
+          "related_diagrams": ["ellingham"]
+        },
+        {
+          "id": "y1-t4",
+          "title": "Mathematics for Engineering",
+          "weeks": "Weeks 1–12",
+          "field": "Foundation",
+          "description": "The mathematical tools you will use constantly throughout your degree. Calculus for rates of change and integration, linear algebra for stress/strain tensors, differential equations for heat and mass transfer.",
+          "subtopics": [
+            "Differentiation and integration (calculus)",
+            "Ordinary differential equations (ODEs)",
+            "Vectors and matrices",
+            "Logarithms and exponential functions (Arrhenius equation)",
+            "Statistics and error analysis",
+            "Unit conversions and dimensional analysis"
+          ],
+          "key_concepts": [
+            "The Arrhenius equation: k = A·e^(-Ea/RT) — rate constants depend exponentially on temperature",
+            "Differential equations describe heat flow, diffusion, and reaction rates",
+            "Logarithmic scales are used constantly: pH, decibels, Richter scale, Brinell hardness conversions"
+          ],
+          "study_tips": "Practice Arrhenius equation calculations until they are automatic — you will use them in every year of study.",
+          "related_diagrams": []
+        },
+        {
+          "id": "y1-t5",
+          "title": "General Chemistry Fundamentals",
+          "weeks": "Weeks 1–12",
+          "field": "Chem Eng & Metallurgy",
+          "description": "The chemistry foundation — stoichiometry, reactions, equilibrium, acids/bases, and redox chemistry. Chemical engineers and metallurgists use these daily.",
+          "subtopics": [
+            "Stoichiometry and balancing equations",
+            "Moles, molar mass, concentration",
+            "Acid-base reactions and pH",
+            "Redox reactions and oxidation states",
+            "Chemical equilibrium and Le Chatelier's principle",
+            "Electrochemistry basics: cells, EMF, Nernst equation",
+            "Reaction kinetics: rate laws, activation energy"
+          ],
+          "key_concepts": [
+            "Redox reactions are the basis of corrosion, electroplating, and battery technology",
+            "Le Chatelier's principle: a system at equilibrium resists changes — used to optimise industrial reactions",
+            "pH = -log[H+]: acidic solutions corrode most metals; understanding this is critical for corrosion control",
+            "The Nernst equation relates electrode potential to concentration — key for understanding galvanic corrosion"
+          ],
+          "study_tips": "Redox is absolutely central to metallurgy. Be comfortable assigning oxidation states and identifying oxidising/reducing agents before Year 2.",
+          "related_diagrams": ["electrochemical-cell"]
+        }
+      ]
+    },
+    "2": {
+      "title": "Year 2: Core Engineering",
+      "subtitle": "Phase diagrams, mechanical properties, and process fundamentals",
+      "color": "#2980b9",
+      "icon": "fa-flask",
+      "topics": [
+        {
+          "id": "y2-t1",
+          "title": "Phase Diagrams",
+          "weeks": "Weeks 1–4",
+          "field": "Metallurgy",
+          "description": "Phase diagrams are maps that show which phases (solid, liquid, gas, or different crystal structures) are stable at given temperatures and compositions. The Iron-Carbon diagram is the most important single diagram in metallurgy — it governs the entire steel industry.",
+          "subtopics": [
+            "Phases, phase rules (Gibbs phase rule: F = C - P + 2)",
+            "Binary isomorphous systems (e.g. Cu-Ni)",
+            "Binary eutectic systems",
+            "The Iron-Carbon (Fe-C) phase diagram in full detail",
+            "Lever rule for calculating phase fractions",
+            "Ternary phase diagrams (introduction)",
+            "Solidification and dendritic growth"
+          ],
+          "key_concepts": [
+            "Eutectoid point (Fe-C): 0.77% C, 727°C — austenite transforms to pearlite (ferrite + cementite)",
+            "Eutectic point (Fe-C): 4.3% C, 1148°C — liquid transforms to ledeburite",
+            "Steels contain < 2.14% C; cast irons contain 2.14–6.67% C",
+            "Hypoeutectoid steels (<0.77%C): ferrite + pearlite microstructure",
+            "Hypereutectoid steels (>0.77%C): cementite + pearlite microstructure",
+            "Lever rule: fraction of phase = (opposite arm length)/(total tie line length)"
+          ],
+          "study_tips": "Draw the Fe-C diagram from memory. Label every phase region, the eutectoid point, eutectic point, and all critical temperatures. This will appear in every exam.",
+          "related_diagrams": ["fe-c-diagram"]
+        },
+        {
+          "id": "y2-t2",
+          "title": "Phase Transformations",
+          "weeks": "Weeks 4–7",
+          "field": "Metallurgy",
+          "description": "Understanding HOW and at WHAT RATE phases transform is what separates theoretical knowledge from practical metallurgy. TTT and CCT diagrams allow engineers to design heat treatment schedules that produce specific microstructures and properties.",
+          "subtopics": [
+            "Nucleation (homogeneous vs heterogeneous)",
+            "Growth kinetics and Avrami equation",
+            "TTT (Time-Temperature-Transformation) diagrams",
+            "CCT (Continuous Cooling Transformation) diagrams",
+            "Martensite transformation (diffusionless)",
+            "Bainite formation",
+            "Pearlite: fine vs coarse"
+          ],
+          "key_concepts": [
+            "Martensite forms when austenite is quenched rapidly — carbon has no time to diffuse, creating a supersaturated, tetragonal structure that is extremely hard and brittle",
+            "Bainite: intermediate transformation between pearlite and martensite — good combination of strength and toughness",
+            "The 'nose' of the TTT curve represents the fastest transformation — to make martensite, cool fast enough to miss this nose",
+            "Tempering martensite: reheating to 150–700°C allows some carbon to precipitate, reducing brittleness while retaining most hardness"
+          ],
+          "study_tips": "The TTT diagram and CCT diagram are used to design real heat treatments. Practice reading cooling curves on CCT diagrams to predict final microstructure.",
+          "related_diagrams": ["ttt-diagram", "fe-c-diagram"]
+        },
+        {
+          "id": "y2-t3",
+          "title": "Mechanical Properties & Testing",
+          "weeks": "Weeks 7–10",
+          "field": "Metallurgy & Chem Eng",
+          "description": "How do we measure material properties? Tensile testing, hardness, impact toughness, and fatigue testing give engineers the data they need to select and specify materials safely.",
+          "subtopics": [
+            "Stress-strain curves: elastic and plastic regions",
+            "Young's modulus, yield strength, UTS, elongation",
+            "Hardness testing: Vickers, Brinell, Rockwell",
+            "Impact testing: Charpy and Izod",
+            "Fatigue: S-N curves, crack initiation and propagation",
+            "Creep: mechanisms, creep curves, creep-resistant alloys",
+            "Fracture mechanics: brittle vs ductile fracture, KIC"
+          ],
+          "key_concepts": [
+            "Engineering stress = F/A₀, true stress = F/A_instantaneous",
+            "Work hardening: plastic deformation introduces dislocations that impede further deformation → material gets stronger",
+            "DBTT (Ductile-Brittle Transition Temperature): BCC metals (steels) become brittle below a critical temperature — why the Titanic sank",
+            "Fatigue failure at stresses well below yield strength — responsible for 90% of all mechanical failures",
+            "Creep is significant above ~0.3 × melting temperature (in Kelvin) — critical for jet engine and power plant design"
+          ],
+          "study_tips": "Be able to sketch a stress-strain curve for mild steel and label every feature — elastic limit, yield point, UTS, fracture. Then do the same for a brittle ceramic and a polymer.",
+          "related_diagrams": ["stress-strain"]
+        },
+        {
+          "id": "y2-t4",
+          "title": "Electrochemistry & Corrosion",
+          "weeks": "Weeks 10–13",
+          "field": "Metallurgy & Chem Eng",
+          "description": "Corrosion costs the global economy over $2.5 trillion per year. Understanding electrochemical reactions at metal surfaces is essential for designing protective systems and selecting materials.",
+          "subtopics": [
+            "Standard electrode potentials (EMF series)",
+            "Galvanic series in seawater",
+            "Types of corrosion: galvanic, pitting, crevice, stress corrosion cracking",
+            "Pourbaix diagrams (E-pH)",
+            "Polarisation and passivation",
+            "Corrosion protection: coatings, cathodic protection, inhibitors, material selection",
+            "Electroplating and anodising"
+          ],
+          "key_concepts": [
+            "Galvanic corrosion: when two dissimilar metals contact in an electrolyte, the more active (anodic) metal corrodes",
+            "Passivation: some metals (stainless steel, aluminium, titanium) form a thin, adherent oxide layer that protects them",
+            "Cathodic protection: make the metal a cathode by connecting it to a more active metal (sacrificial anode) or applying a negative voltage",
+            "Pitting corrosion: local breakdown of passive film → deep, narrow pits that are hard to detect — very dangerous"
+          ],
+          "study_tips": "Learn the galvanic series by groupings: noble metals (Pt, Au), stainless steels, copper alloys, iron/steel, aluminium, zinc, magnesium. The further apart in the series, the more severe the galvanic corrosion.",
+          "related_diagrams": ["electrochemical-cell"]
+        },
+        {
+          "id": "y2-t5",
+          "title": "Chemical Engineering Fundamentals",
+          "weeks": "Weeks 1–13",
+          "field": "Chem Eng",
+          "description": "Chemical engineering is about transforming raw materials into useful products efficiently and safely. Material balances and energy balances are the fundamental tools used in designing every industrial process.",
+          "subtopics": [
+            "Mass and energy balances (steady state and unsteady)",
+            "Process flow diagrams (PFD) and P&IDs",
+            "Fluid mechanics: Bernoulli equation, Reynolds number, pipe flow",
+            "Heat transfer: conduction, convection, radiation",
+            "Basic reactor design: CSTR, PFR, batch",
+            "Separation processes: distillation, absorption, extraction",
+            "Dimensional analysis and scale-up"
+          ],
+          "key_concepts": [
+            "Conservation of mass: in = out + accumulation (what goes in must come out or be stored)",
+            "Reynolds number (Re = ρvD/μ): Re < 2100 laminar, Re > 4000 turbulent — determines heat and mass transfer rates",
+            "CSTR (Continuous Stirred Tank Reactor): perfectly mixed — concentration is uniform and equal to outlet",
+            "PFR (Plug Flow Reactor): no mixing — concentration changes along length like a slug moving through the reactor"
+          ],
+          "study_tips": "Mass balances are on every exam. Practice setting up the system boundary clearly, then write: accumulation = in - out + generation - consumption.",
+          "related_diagrams": ["blast-furnace"]
+        }
+      ]
+    },
+    "3": {
+      "title": "Year 3: Applied Metallurgy",
+      "subtitle": "Steel, non-ferrous metals, extraction, and process engineering",
+      "color": "#8e44ad",
+      "icon": "fa-industry",
+      "topics": [
+        {
+          "id": "y3-t1",
+          "title": "Ferrous Metallurgy — Iron & Steel",
+          "weeks": "Weeks 1–4",
+          "field": "Metallurgy",
+          "description": "Steel is the backbone of civilisation. About 1.9 billion tonnes are produced every year. This module covers how iron ore becomes liquid steel and then how that steel is rolled, shaped, and heat treated into finished products.",
+          "subtopics": [
+            "Iron ore types: haematite (Fe₂O₃), magnetite (Fe₃O₄), siderite (FeCO₃)",
+            "Blast furnace operation: burden, hot blast, reactions, slag formation",
+            "Basic Oxygen Furnace (BOF): decarburisation of pig iron",
+            "Electric Arc Furnace (EAF): scrap-based steelmaking",
+            "Secondary metallurgy: ladle refining, degassing, desulphurisation",
+            "Continuous casting",
+            "Steel classification: plain carbon, low alloy, stainless, tool steels",
+            "Alloying elements and their effects (Mn, Si, Cr, Ni, Mo, V, Nb, Ti)"
+          ],
+          "key_concepts": [
+            "Blast furnace: iron ore + coke + limestone → pig iron (~4% C) + slag",
+            "Key reduction reactions: Fe₂O₃ + 3CO → 2Fe + 3CO₂",
+            "BOF: oxygen blown into pig iron oxidises C, Si, Mn, P — temperature rises to ~1600°C",
+            "Stainless steel: >10.5% Cr forms a passive chromium oxide layer — protects against corrosion",
+            "HSLA steels (High Strength Low Alloy): small additions of Nb, V, Ti refine grain size and precipitate hardening → high strength with good weldability"
+          ],
+          "study_tips": "Know the blast furnace reactions in order from top to bottom as temperature increases. Understand why limestone is added (to form slag and remove phosphorus/sulphur).",
+          "related_diagrams": ["blast-furnace", "fe-c-diagram"]
+        },
+        {
+          "id": "y3-t2",
+          "title": "Non-Ferrous Metallurgy",
+          "weeks": "Weeks 4–7",
+          "field": "Metallurgy",
+          "description": "Aluminium, copper, titanium, nickel, and other non-ferrous metals have properties that steel cannot match. This module covers their extraction, processing, and applications.",
+          "subtopics": [
+            "Aluminium: Bayer process (alumina extraction) + Hall-Héroult process (electrolytic reduction)",
+            "Copper: flotation, smelting, converting, electrolytic refining",
+            "Titanium: Kroll process (TiCl₄ + Mg → Ti + MgCl₂)",
+            "Nickel and nickel superalloys",
+            "Zinc, lead, tin: extraction and uses",
+            "Precious metals: gold, silver, platinum group",
+            "Powder metallurgy and additive manufacturing"
+          ],
+          "key_concepts": [
+            "Aluminium production is extremely energy intensive — about 15 kWh per kg because Al₂O₃ is very stable",
+            "Recycling aluminium uses only 5% of the energy of primary production — huge environmental advantage",
+            "Titanium's excellent corrosion resistance + high strength-to-weight ratio makes it ideal for aerospace and medical implants",
+            "Copper's high electrical conductivity (second only to silver) makes it the standard for electrical wiring"
+          ],
+          "study_tips": "Learn the Hall-Héroult process for aluminium — it is the most energy-intensive industrial process and a classic exam question about electrolytic reduction.",
+          "related_diagrams": ["electrochemical-cell"]
+        },
+        {
+          "id": "y3-t3",
+          "title": "Heat Treatment Processes",
+          "weeks": "Weeks 7–10",
+          "field": "Metallurgy",
+          "description": "Heat treatment is used to tailor the microstructure and properties of metals without changing their composition. The same steel can be made soft enough to machine or hard enough to cut glass — just by changing the heat treatment.",
+          "subtopics": [
+            "Annealing: full annealing, process annealing, spheroidising",
+            "Normalising",
+            "Hardening: austenitising, quenching, martensite formation",
+            "Tempering",
+            "Case hardening: carburising, nitriding, carbonitriding",
+            "Precipitation hardening (age hardening) of aluminium alloys",
+            "Induction hardening and flame hardening"
+          ],
+          "key_concepts": [
+            "Full annealing: heat to austenite region, furnace cool slowly → soft, coarse pearlite, maximum ductility",
+            "Normalising: air cool from austenite → fine pearlite, moderate strength, used to relieve rolling stresses",
+            "Quench and temper: quench to martensite → hard/brittle, then temper to reduce brittleness",
+            "Precipitation hardening (e.g. 2024-T4 aluminium): solution treat → quench → age at moderate temperature → fine precipitates impede dislocations",
+            "Carburising: diffuse carbon into surface to 0.8–1.2% C, then harden surface → hard case, tough core"
+          ],
+          "study_tips": "Be able to explain in terms of microstructure why each heat treatment achieves its result. 'Fast quench = martensite = hard' is not enough — explain the mechanisms.",
+          "related_diagrams": ["ttt-diagram"]
+        },
+        {
+          "id": "y3-t4",
+          "title": "Chemical Reaction Engineering",
+          "weeks": "Weeks 1–13",
+          "field": "Chem Eng",
+          "description": "Design and analysis of chemical reactors — the equipment where chemical transformations take place. From laboratory flask to industrial reactor, the principles of kinetics and reactor design govern productivity, safety, and economics.",
+          "subtopics": [
+            "Rate expressions: power law, elementary and non-elementary reactions",
+            "Batch reactor design equation",
+            "CSTR and PFR design equations",
+            "Conversion, selectivity, yield",
+            "Temperature effects: Arrhenius, adiabatic reactors",
+            "Multiple reactions: series, parallel, and mixed",
+            "Heterogeneous catalysis",
+            "Safety: runaway reactions, HAZOP"
+          ],
+          "key_concepts": [
+            "Design equation for PFR: dF_A/dV = r_A — relates molar flow rate change to reactor volume",
+            "CSTR operates at exit conditions — low concentration drives lower conversion per unit volume vs PFR",
+            "For the same conversion, a PFR always requires less volume than a CSTR for positive-order reactions",
+            "Damköhler number (Da): ratio of reaction rate to transport rate — determines if a reactor is kinetically or transport controlled"
+          ],
+          "study_tips": "The Levenspiel plot (1/(-r_A) vs X_A) is a powerful visual tool — PFR volume is the area under the curve, CSTR volume is a rectangle. Use it to visualise why reactor choice matters.",
+          "related_diagrams": []
+        },
+        {
+          "id": "y3-t5",
+          "title": "Materials Characterisation",
+          "weeks": "Weeks 10–13",
+          "field": "Metallurgy & Chem Eng",
+          "description": "How do we actually look inside materials to see their microstructure and measure their composition? Characterisation techniques are the tools of research and quality control.",
+          "subtopics": [
+            "Optical microscopy: sample preparation, etching, image analysis",
+            "Scanning Electron Microscopy (SEM) and EDX analysis",
+            "Transmission Electron Microscopy (TEM)",
+            "X-Ray Diffraction (XRD): crystal structure, phase identification, residual stress",
+            "Differential Scanning Calorimetry (DSC)",
+            "Atom Probe Tomography",
+            "Hardness mapping, EBSD (Electron Backscatter Diffraction)"
+          ],
+          "key_concepts": [
+            "Sample prep for optical microscopy: cut → mount → grind → polish → etch (e.g. nital = nitric acid + ethanol for steels)",
+            "Etching reveals grain boundaries because grain boundary regions dissolve faster",
+            "XRD: Bragg's law nλ = 2d·sinθ — each crystal phase has a unique diffraction pattern (fingerprint)",
+            "SEM gives surface morphology; EDX (Energy Dispersive X-ray) gives elemental composition at that point",
+            "EBSD maps crystallographic orientation across a surface — used to measure grain size, texture, and deformation"
+          ],
+          "study_tips": "Learn Bragg's law and understand what information each technique gives you. In an exam, be able to select the right technique for a given characterisation problem and justify your choice.",
+          "related_diagrams": []
+        }
+      ]
+    },
+    "4": {
+      "title": "Year 4: Advanced & Industry",
+      "subtitle": "Extractive metallurgy, failure analysis, surface engineering, and capstone",
+      "color": "#c0392b",
+      "icon": "fa-graduation-cap",
+      "topics": [
+        {
+          "id": "y4-t1",
+          "title": "Extractive Metallurgy",
+          "weeks": "Weeks 1–4",
+          "field": "Metallurgy",
+          "description": "How do we get metals from the earth? Extractive metallurgy covers the entire process from ore characterisation through to refined, pure metals — combining pyrometallurgy (high temperature), hydrometallurgy (aqueous solutions), and electrometallurgy.",
+          "subtopics": [
+            "Ore mineralogy and liberation",
+            "Comminution: crushing and grinding circuits",
+            "Froth flotation: principles and reagents",
+            "Pyrometallurgy: roasting, smelting, converting, refining",
+            "Hydrometallurgy: leaching (heap, vat, autoclave), solvent extraction, electrowinning",
+            "Refining: fire refining, electrolytic refining",
+            "Slag chemistry and thermodynamics",
+            "Environmental considerations: tailings, emissions, water management"
+          ],
+          "key_concepts": [
+            "Froth flotation: hydrophobic mineral particles attach to air bubbles and float; gangue (waste) sinks",
+            "Heap leaching: dilute acid or cyanide solution percolates through crushed ore on a lined pad — cheap but slow",
+            "Solvent extraction: selective organic solvent strips metal ions from aqueous leach solution → concentrated and purified",
+            "Electrowinning: Cu²⁺ + 2e⁻ → Cu — metal deposited on cathode from solution; very pure product",
+            "Activity of slag components determines partition of elements between metal and slag — controlled by basicity"
+          ],
+          "study_tips": "The Ellingham diagram is your guide for pyrometallurgical feasibility. Learn it alongside the blast furnace and you will understand why carbon is the ideal reductant for iron but not for aluminium.",
+          "related_diagrams": ["ellingham", "blast-furnace"]
+        },
+        {
+          "id": "y4-t2",
+          "title": "Surface Engineering & Coatings",
+          "weeks": "Weeks 4–7",
+          "field": "Metallurgy & Chem Eng",
+          "description": "The surface of a component often determines its service life. Surface engineering modifies the near-surface region to improve wear resistance, corrosion resistance, fatigue life, or aesthetics without changing the bulk properties.",
+          "subtopics": [
+            "Thermal spray coatings: HVOF, plasma spray, arc spray",
+            "Physical Vapour Deposition (PVD) and Chemical Vapour Deposition (CVD)",
+            "Electroplating and electroless plating",
+            "Anodising (aluminium, titanium)",
+            "Hard chrome and alternatives (CrN, TiN PVD coatings)",
+            "Thermal barrier coatings (TBCs) for gas turbines",
+            "Hot dip galvanising",
+            "Paint and organic coatings"
+          ],
+          "key_concepts": [
+            "TiN (titanium nitride) PVD coating: gold-coloured, hardness ~2000 HV, used on cutting tools — deposited at low temperature so no distortion of substrate",
+            "Thermal barrier coatings (8% yttria-stabilised zirconia): low thermal conductivity, allows turbine inlet temperature to exceed the melting point of the substrate alloy",
+            "Hot dip galvanising: steel coated with zinc — protects by both barrier effect and sacrificial cathodic protection",
+            "HVOF (High Velocity Oxy-Fuel): powder particles accelerated to >600 m/s — dense, hard coatings with low porosity and high bond strength"
+          ],
+          "study_tips": "Understand the distinction between barrier protection (physical barrier) and cathodic protection (electrochemical — requires the coating to be sacrificial). Zinc on steel is both.",
+          "related_diagrams": []
+        },
+        {
+          "id": "y4-t3",
+          "title": "Failure Analysis",
+          "weeks": "Weeks 7–9",
+          "field": "Metallurgy",
+          "description": "When components fail, engineers must determine why — to prevent recurrence, assign liability, and improve designs. Failure analysis is a systematic forensic investigation combining fractography, microstructural analysis, and stress analysis.",
+          "subtopics": [
+            "Failure analysis methodology: documentation, sampling, testing",
+            "Fractography: macro and micro fracture surface features",
+            "Fatigue failures: beach marks, striations, crack origin identification",
+            "Brittle fracture: chevron marks, river lines, cleavage",
+            "Stress corrosion cracking (SCC)",
+            "Hydrogen embrittlement",
+            "Wear failures: adhesive, abrasive, erosive, fretting",
+            "Case studies: Titanic, Aloha Airlines, De Havilland Comet"
+          ],
+          "key_concepts": [
+            "Fatigue fracture surface: smooth, flat region (crack propagation) + rough region (final fast fracture). Beach marks show crack front at rest intervals",
+            "Brittle fracture propagates at ~2000 m/s — almost instantaneous. Ductile fracture is slow with visible necking",
+            "SCC requires: susceptible material + tensile stress + specific corrosive environment. Remove any one element and SCC stops",
+            "The De Havilland Comet disasters (1954): square windows → stress concentration at corners → fatigue cracking → explosive decompression. Led to oval windows on all aircraft since"
+          ],
+          "study_tips": "Study real case studies. Failure analysis is narrative — you need to tell the story of how a component failed, linking the evidence to the mechanism. Practise writing concise, structured failure reports.",
+          "related_diagrams": ["stress-strain"]
+        },
+        {
+          "id": "y4-t4",
+          "title": "Advanced Materials",
+          "weeks": "Weeks 9–11",
+          "field": "Metallurgy & Chem Eng",
+          "description": "Beyond conventional metals and alloys — composites, ceramics, intermetallics, amorphous metals, and nanomaterials are pushing the boundaries of performance in aerospace, biomedical, energy, and electronics applications.",
+          "subtopics": [
+            "Metal matrix composites (MMC): aluminium + SiC particles/fibres",
+            "Ceramic matrix composites (CMC): SiC/SiC for gas turbines",
+            "Carbon fibre reinforced polymer (CFRP)",
+            "Nickel superalloys: single crystal, directional solidification",
+            "Intermetallics: TiAl, Ni₃Al, ordered structures",
+            "Amorphous metals (metallic glasses): properties and applications",
+            "High entropy alloys (HEA): multi-principal element alloys",
+            "Nanomaterials and nano-scale strengthening mechanisms"
+          ],
+          "key_concepts": [
+            "Composite rule of mixtures: E_composite = E_fibre·V_f + E_matrix·(1-V_f) — fibres carry the load",
+            "Single crystal Ni superalloys: no grain boundaries → creep resistance up to 1150°C — enables modern jet engine efficiency",
+            "High entropy alloys: 5+ elements in roughly equimolar proportions → massive solid solution + sluggish diffusion → potential for exceptional high-temperature properties",
+            "Hall-Petch equation: σ_y = σ₀ + k/√d — finer grains (smaller d) = higher yield strength. Nanocrystalline materials can be extremely strong"
+          ],
+          "study_tips": "Connect advanced materials to real applications: Ni superalloys in jet engines, CFRP in F1 cars and Boeing 787, WC-Co hardmetal in cutting tools. Applications make the concepts stick.",
+          "related_diagrams": []
+        },
+        {
+          "id": "y4-t5",
+          "title": "Industrial Process Design & Economics",
+          "weeks": "Weeks 11–13",
+          "field": "Chem Eng & Metallurgy",
+          "description": "Bringing it all together — how do you design a complete industrial plant? Process design involves equipment selection and sizing, economic evaluation, safety analysis, and environmental impact assessment.",
+          "subtopics": [
+            "Process synthesis and flowsheet development",
+            "Equipment sizing: heat exchangers, distillation columns, reactors",
+            "Process simulation (ASPEN, HYSYS concepts)",
+            "Capital cost estimation (CAPEX) and operating costs (OPEX)",
+            "Net Present Value (NPV) and IRR for project evaluation",
+            "HAZOP (Hazard and Operability Study)",
+            "Life Cycle Assessment (LCA)",
+            "Pinch analysis for energy integration"
+          ],
+          "key_concepts": [
+            "Six-tenths rule: C₂/C₁ = (S₂/S₁)^0.6 — cost scales non-linearly with plant capacity, favouring larger plants",
+            "Pinch analysis: minimum energy targets for heat exchanger networks by identifying the process pinch point",
+            "HAZOP: systematic what-if analysis using guide words (more, less, none, reverse) to identify process deviations and their consequences",
+            "NPV = Σ(cash flow)/(1+r)^t — a positive NPV means the project creates value; the discount rate reflects the time value of money and risk"
+          ],
+          "study_tips": "Capstone projects bring together everything. Focus on integrating knowledge across subjects — the best designs combine thermodynamic feasibility, kinetic understanding, and economic viability.",
+          "related_diagrams": ["blast-furnace"]
+        }
+      ]
+    }
+  },
+  "quick_reference": {
+    "key_equations": [
+      {"name": "Gibbs Free Energy", "equation": "ΔG = ΔH - TΔS", "use": "Predicts spontaneity of reactions"},
+      {"name": "Arrhenius Equation", "equation": "k = A·e^(-Ea/RT)", "use": "Rate constant vs temperature"},
+      {"name": "Bragg's Law", "equation": "nλ = 2d·sinθ", "use": "X-ray diffraction, crystal spacing"},
+      {"name": "Hall-Petch", "equation": "σ_y = σ₀ + k/√d", "use": "Yield strength vs grain size"},
+      {"name": "Lever Rule", "equation": "fraction = opposite arm / total tie line", "use": "Phase fractions in two-phase region"},
+      {"name": "Nernst Equation", "equation": "E = E° - (RT/nF)·ln(Q)", "use": "Electrode potential vs concentration"},
+      {"name": "Reynolds Number", "equation": "Re = ρvD/μ", "use": "Flow regime (laminar vs turbulent)"},
+      {"name": "Young's Modulus", "equation": "E = σ/ε", "use": "Stiffness of material in elastic region"}
+    ]
+  }
+}

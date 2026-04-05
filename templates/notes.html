@@ -1,0 +1,182 @@
+{% extends "base.html" %}
+{% block title %}My Notes | MetallurgyStudy{% endblock %}
+
+{% block content %}
+<div class="container-fluid px-3 px-md-4 py-4" style="max-width: 1000px;">
+
+  <div class="page-header mb-4">
+    <h1 class="page-title">
+      <i class="fa-solid fa-file-lines me-2 text-success"></i>My Notes
+    </h1>
+    <p class="page-subtitle">Upload your textbook notes, revision sheets, diagrams, and PDFs.
+      They'll be stored here and accessible whenever you study.</p>
+  </div>
+
+  <!-- Upload Card -->
+  <div class="upload-card mb-4">
+    <div class="upload-card-header">
+      <i class="fa-solid fa-cloud-arrow-up me-2 text-success"></i>Upload New Notes
+    </div>
+    <form action="{{ url_for('upload_notes') }}" method="POST" enctype="multipart/form-data"
+          id="uploadForm">
+      <div class="row g-3 mt-1">
+        <div class="col-12">
+          <div class="drop-zone" id="dropZone"
+               onclick="document.getElementById('fileInput').click()">
+            <input type="file" id="fileInput" name="file" class="d-none"
+                   accept=".txt,.pdf,.png,.jpg,.jpeg,.doc,.docx"
+                   onchange="handleFileSelect(this)" />
+            <i class="fa-solid fa-file-arrow-up fa-3x mb-2" style="color:#27ae60; opacity:0.7;"></i>
+            <div class="drop-zone-text">Drag &amp; drop or click to select a file</div>
+            <div class="drop-zone-hint">PDF, TXT, DOCX, PNG, JPG — max 16 MB</div>
+            <div class="drop-zone-filename d-none" id="selectedFilename"></div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label text-muted small">Year Level</label>
+          <select name="year" class="form-select form-select-dark">
+            <option value="1">Year 1 — Foundations</option>
+            <option value="2">Year 2 — Core Engineering</option>
+            <option value="3">Year 3 — Applied Metallurgy</option>
+            <option value="4">Year 4 — Advanced</option>
+          </select>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label text-muted small">Topic (optional)</label>
+          <input type="text" name="topic" class="form-control form-control-dark"
+                 placeholder="e.g. Phase Diagrams, Corrosion" />
+        </div>
+        <div class="col-md-4">
+          <label class="form-label text-muted small">Description (optional)</label>
+          <input type="text" name="description" class="form-control form-control-dark"
+                 placeholder="Brief note about this file" />
+        </div>
+        <div class="col-12">
+          <button type="submit" class="btn btn-success px-4" id="uploadBtn" disabled>
+            <i class="fa-solid fa-upload me-2"></i>Upload Notes
+          </button>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <!-- Notes Library -->
+  {% if notes %}
+    <h5 class="section-heading mb-3">
+      <i class="fa-solid fa-folder-open me-2"></i>Your Notes Library
+      <span class="badge bg-secondary ms-2">{{ notes | length }}</span>
+    </h5>
+
+    <!-- Filter Tabs -->
+    <div class="notes-filter-tabs mb-3">
+      <button class="notes-filter-btn active" data-year="all">All</button>
+      <button class="notes-filter-btn" data-year="1">Year 1</button>
+      <button class="notes-filter-btn" data-year="2">Year 2</button>
+      <button class="notes-filter-btn" data-year="3">Year 3</button>
+      <button class="notes-filter-btn" data-year="4">Year 4</button>
+    </div>
+
+    <div class="row g-3" id="notesGrid">
+      {% for note in notes %}
+      <div class="col-md-6 col-lg-4 note-item" data-year="{{ note.year }}">
+        <div class="note-card">
+          <div class="note-card-icon">
+            {% set ext = note.original_name.rsplit('.', 1)[-1].lower() %}
+            {% if ext == 'pdf' %}
+              <i class="fa-solid fa-file-pdf text-danger"></i>
+            {% elif ext in ['png', 'jpg', 'jpeg'] %}
+              <i class="fa-solid fa-file-image text-info"></i>
+            {% elif ext in ['doc', 'docx'] %}
+              <i class="fa-solid fa-file-word text-primary"></i>
+            {% else %}
+              <i class="fa-solid fa-file-lines text-success"></i>
+            {% endif %}
+          </div>
+          <div class="note-card-body">
+            <div class="note-card-name" title="{{ note.original_name }}">
+              {{ note.original_name | truncate(30) }}
+            </div>
+            <div class="note-card-meta">
+              <span class="note-year-badge year-badge-{{ note.year }}">Y{{ note.year }}</span>
+              {% if note.topic %}
+                <span class="note-topic">{{ note.topic }}</span>
+              {% endif %}
+            </div>
+            {% if note.description %}
+              <div class="note-description">{{ note.description }}</div>
+            {% endif %}
+            <div class="note-date text-muted">{{ note.upload_date[:10] }}</div>
+          </div>
+          <div class="note-card-actions">
+            <a href="{{ url_for('download_note', note_id=note.id) }}"
+               class="btn btn-sm btn-outline-success" title="Download">
+              <i class="fa-solid fa-download"></i>
+            </a>
+            <form method="POST" action="{{ url_for('delete_note', note_id=note.id) }}"
+                  style="display:inline;"
+                  onsubmit="return confirm('Delete this note?')">
+              <button type="submit" class="btn btn-sm btn-outline-danger" title="Delete">
+                <i class="fa-solid fa-trash"></i>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+  {% else %}
+    <div class="empty-state text-center py-5">
+      <i class="fa-solid fa-folder-open fa-4x mb-3" style="opacity:0.3;"></i>
+      <h5 class="text-muted">No notes uploaded yet</h5>
+      <p class="text-muted">Upload your first file above to start building your notes library</p>
+    </div>
+  {% endif %}
+
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+function handleFileSelect(input) {
+  if (input.files.length > 0) {
+    const name = input.files[0].name;
+    document.getElementById('selectedFilename').textContent = name;
+    document.getElementById('selectedFilename').classList.remove('d-none');
+    document.getElementById('dropZone').classList.add('has-file');
+    document.getElementById('uploadBtn').disabled = false;
+  }
+}
+
+// Drag and drop
+const dropZone = document.getElementById('dropZone');
+if (dropZone) {
+  dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.classList.add('drag-over'); });
+  dropZone.addEventListener('dragleave', () => dropZone.classList.remove('drag-over'));
+  dropZone.addEventListener('drop', e => {
+    e.preventDefault();
+    dropZone.classList.remove('drag-over');
+    const file = e.dataTransfer.files[0];
+    if (file) {
+      const input = document.getElementById('fileInput');
+      const dt = new DataTransfer();
+      dt.items.add(file);
+      input.files = dt.files;
+      handleFileSelect(input);
+    }
+  });
+}
+
+// Year filter
+document.querySelectorAll('.notes-filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.notes-filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const year = btn.dataset.year;
+    document.querySelectorAll('.note-item').forEach(item => {
+      item.style.display = (year === 'all' || item.dataset.year === year) ? '' : 'none';
+    });
+  });
+});
+</script>
+{% endblock %}

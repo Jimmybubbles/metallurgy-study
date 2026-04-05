@@ -1,0 +1,373 @@
+{% extends "base.html" %}
+{% block title %}Quiz | MetallurgyStudy{% endblock %}
+
+{% block content %}
+<div class="container-fluid px-3 px-md-4 py-4" style="max-width: 900px;">
+
+  <!-- Header -->
+  <div class="page-header mb-4">
+    <h1 class="page-title">
+      <i class="fa-solid fa-circle-question me-2 text-warning"></i>AI Quiz Generator
+    </h1>
+    <p class="page-subtitle">
+      Claude AI generates fresh questions tailored to the topic and year level you choose.
+      Questions update daily for the daily quiz, or generate custom quizzes anytime.
+    </p>
+  </div>
+
+  <!-- Generator Panel -->
+  <div class="quiz-generator-panel mb-4" id="generatorPanel">
+    <h5 class="mb-3"><i class="fa-solid fa-wand-magic-sparkles me-2 text-warning"></i>Configure Your Quiz</h5>
+    <div class="row g-3">
+      <div class="col-sm-6 col-md-3">
+        <label class="form-label text-muted small">Year Level</label>
+        <select class="form-select form-select-dark" id="quizYear">
+          <option value="1">Year 1 — Foundations</option>
+          <option value="2">Year 2 — Core Eng.</option>
+          <option value="3">Year 3 — Applied</option>
+          <option value="4">Year 4 — Advanced</option>
+        </select>
+      </div>
+      <div class="col-sm-6 col-md-5">
+        <label class="form-label text-muted small">Topic (leave blank for mixed)</label>
+        <input type="text" class="form-control form-control-dark" id="quizTopic"
+               placeholder="e.g. phase diagrams, corrosion, heat treatment" />
+      </div>
+      <div class="col-sm-6 col-md-2">
+        <label class="form-label text-muted small">Questions</label>
+        <select class="form-select form-select-dark" id="quizCount">
+          <option value="3">3</option>
+          <option value="5" selected>5</option>
+          <option value="8">8</option>
+          <option value="10">10</option>
+        </select>
+      </div>
+      <div class="col-sm-6 col-md-2 d-flex align-items-end">
+        <button class="btn btn-warning w-100" onclick="generateQuiz()">
+          <i class="fa-solid fa-play me-1"></i>Generate
+        </button>
+      </div>
+    </div>
+    <div class="mt-3">
+      <button class="btn btn-outline-warning btn-sm me-2" onclick="generateDailyQuiz()">
+        <i class="fa-solid fa-calendar-day me-1"></i>Today's Daily Quiz
+      </button>
+      <span class="text-muted small">Daily quiz covers a mix across all years — refreshes each day</span>
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  <div class="text-center py-5 d-none" id="quizLoading">
+    <div class="spinner-border text-warning mb-3" style="width:4rem;height:4rem;"></div>
+    <h5 class="text-muted">Generating questions with Claude AI...</h5>
+    <p class="text-muted small">This usually takes a few seconds</p>
+  </div>
+
+  <!-- Quiz Area -->
+  <div class="d-none" id="quizArea">
+    <!-- Quiz Info Bar -->
+    <div class="quiz-info-bar mb-3">
+      <span class="quiz-info-label" id="quizInfoLabel"></span>
+      <div class="quiz-progress-container">
+        <div class="quiz-progress-bar" id="quizProgressBar" style="width:0%"></div>
+      </div>
+      <span class="quiz-info-progress" id="quizInfoProgress">0 / 0</span>
+    </div>
+
+    <!-- Questions -->
+    <div id="questionsContainer"></div>
+
+    <!-- Submit Button -->
+    <div class="text-center mt-4 d-none" id="submitArea">
+      <button class="btn btn-success btn-lg px-5" onclick="submitQuiz()">
+        <i class="fa-solid fa-paper-plane me-2"></i>Submit Answers
+      </button>
+    </div>
+  </div>
+
+  <!-- Results Area -->
+  <div class="d-none" id="resultsArea">
+    <div class="results-card text-center mb-4">
+      <div class="results-score-circle" id="resultsCircle">
+        <div class="results-pct" id="resultsPct">--</div>
+        <div class="results-label" id="resultsLabel">--</div>
+      </div>
+      <h4 class="mt-3" id="resultsHeadline"></h4>
+      <p class="text-muted" id="resultsSubline"></p>
+      <div class="d-flex justify-content-center gap-3 mt-3">
+        <button class="btn btn-warning" onclick="resetQuiz()">
+          <i class="fa-solid fa-rotate-right me-1"></i>New Quiz
+        </button>
+        <button class="btn btn-outline-info" onclick="showReview()">
+          <i class="fa-solid fa-magnifying-glass me-1"></i>Review Answers
+        </button>
+      </div>
+    </div>
+
+    <!-- Answer Review -->
+    <div class="d-none" id="reviewArea"></div>
+  </div>
+
+  <!-- Quiz History -->
+  {% if history %}
+  <div class="mt-5">
+    <h5 class="section-heading">
+      <i class="fa-solid fa-clock-rotate-left me-2"></i>Recent Quiz History
+    </h5>
+    <div class="table-responsive">
+      <table class="table table-dark table-hover history-table">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Topic</th>
+            <th>Year</th>
+            <th>Score</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for h in history %}
+          <tr>
+            <td class="text-muted small">{{ h.date[:10] }}</td>
+            <td>{{ h.topic or 'General' }}</td>
+            <td><span class="badge year-badge-{{ h.year }}">Y{{ h.year }}</span></td>
+            <td>
+              {% if h.score is not none %}
+                {% set pct = (h.score / h.total * 100) | int %}
+                <span class="fw-bold {{ 'text-success' if pct >= 70 else 'text-warning' if pct >= 50 else 'text-danger' }}">
+                  {{ h.score }}/{{ h.total }} ({{ pct }}%)
+                </span>
+              {% else %}
+                <span class="text-muted">—</span>
+              {% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+  {% endif %}
+
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+let currentQuestions = [];
+let currentQuizId = null;
+let userAnswers = [];
+
+// Check if we came from study guide with a pre-loaded quiz
+window.addEventListener('DOMContentLoaded', () => {
+  const loaded = sessionStorage.getItem('loadedQuiz');
+  if (loaded) {
+    sessionStorage.removeItem('loadedQuiz');
+    const parsed = JSON.parse(loaded);
+    currentQuestions = parsed.questions;
+    currentQuizId = parsed.quiz_id;
+    if (parsed.year) document.getElementById('quizYear').value = parsed.year;
+    if (parsed.topic) document.getElementById('quizTopic').value = parsed.topic;
+    renderQuiz(currentQuestions, parsed.topic || 'Topic Quiz');
+    return;
+  }
+
+  // Pre-select year if in URL
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('year')) document.getElementById('quizYear').value = params.get('year');
+  if (params.get('topic')) document.getElementById('quizTopic').value = params.get('topic');
+});
+
+async function generateQuiz() {
+  const year = document.getElementById('quizYear').value;
+  const topic = document.getElementById('quizTopic').value || 'general metallurgy and chemical engineering';
+  const count = document.getElementById('quizCount').value;
+  await fetchAndRenderQuiz({year, topic, num_questions: count}, `Year ${year} — ${topic}`);
+}
+
+async function generateDailyQuiz() {
+  await fetchAndRenderQuiz(
+    {year: Math.ceil(Math.random() * 4), topic: 'mixed metallurgy and chemical engineering topics', num_questions: 5, daily: true},
+    "Today's Daily Quiz"
+  );
+}
+
+async function fetchAndRenderQuiz(payload, label) {
+  showLoading(true);
+  try {
+    const res = await fetch('/api/generate-quiz', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify(payload),
+    });
+    const data = await res.json();
+    if (data.error) throw new Error(data.error);
+    currentQuestions = data.questions;
+    currentQuizId = data.quiz_id;
+    renderQuiz(currentQuestions, label);
+  } catch (err) {
+    showLoading(false);
+    document.getElementById('generatorPanel').insertAdjacentHTML('afterend', `
+      <div class="alert alert-danger alert-dismissible fade show mt-3">
+        <i class="fa-solid fa-triangle-exclamation me-2"></i>
+        <strong>Error generating quiz:</strong> ${err.message}
+        <br><small>Make sure your ANTHROPIC_API_KEY is set in the .env file.</small>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+      </div>`);
+  }
+}
+
+function renderQuiz(questions, label) {
+  showLoading(false);
+  userAnswers = new Array(questions.length).fill(null);
+
+  document.getElementById('quizInfoLabel').textContent = label;
+  document.getElementById('quizInfoProgress').textContent = `0 / ${questions.length}`;
+  updateProgress(0, questions.length);
+
+  const container = document.getElementById('questionsContainer');
+  container.innerHTML = questions.map((q, i) => `
+    <div class="question-card" id="qcard-${i}">
+      <div class="question-header">
+        <span class="question-number">Q${i+1}</span>
+        <span class="question-difficulty diff-${q.difficulty || 'medium'}">${q.difficulty || 'medium'}</span>
+        <span class="question-topic-tag">${q.topic || ''}</span>
+      </div>
+      <div class="question-text">${q.question}</div>
+      <div class="options-grid mt-3">
+        ${q.options.map((opt, j) => `
+          <button class="option-btn" id="opt-${i}-${j}"
+                  onclick="selectAnswer(${i}, ${j})">
+            <span class="option-letter">${String.fromCharCode(65+j)}</span>
+            <span class="option-text">${opt.replace(/^[A-D]\)\s*/, '')}</span>
+          </button>`).join('')}
+      </div>
+    </div>`).join('');
+
+  document.getElementById('quizArea').classList.remove('d-none');
+  document.getElementById('resultsArea').classList.add('d-none');
+  document.getElementById('submitArea').classList.add('d-none');
+  document.getElementById('generatorPanel').classList.add('d-none');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+function selectAnswer(qIndex, optIndex) {
+  userAnswers[qIndex] = optIndex;
+
+  // Update button states for this question
+  document.querySelectorAll(`[id^="opt-${qIndex}-"]`).forEach(btn => {
+    btn.classList.remove('selected');
+  });
+  document.getElementById(`opt-${qIndex}-${optIndex}`).classList.add('selected');
+  document.getElementById(`qcard-${qIndex}`).classList.add('answered');
+
+  const answered = userAnswers.filter(a => a !== null).length;
+  updateProgress(answered, currentQuestions.length);
+  document.getElementById('quizInfoProgress').textContent = `${answered} / ${currentQuestions.length}`;
+
+  if (answered === currentQuestions.length) {
+    document.getElementById('submitArea').classList.remove('d-none');
+    document.getElementById('submitArea').scrollIntoView({behavior:'smooth', block:'center'});
+  }
+}
+
+function updateProgress(done, total) {
+  document.getElementById('quizProgressBar').style.width = `${total ? (done/total*100) : 0}%`;
+}
+
+async function submitQuiz() {
+  const res = await fetch('/api/submit-quiz', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({
+      quiz_id: currentQuizId,
+      answers: userAnswers,
+      questions: currentQuestions,
+    }),
+  });
+  const data = await res.json();
+  showResults(data);
+}
+
+function showResults(data) {
+  document.getElementById('quizArea').classList.add('d-none');
+  document.getElementById('resultsArea').classList.remove('d-none');
+  document.getElementById('reviewArea').classList.add('d-none');
+
+  const pct = data.percentage;
+  const [gradeText, gradeClass] = data.grade;
+  const circle = document.getElementById('resultsCircle');
+  circle.className = 'results-score-circle grade-' + gradeClass;
+
+  document.getElementById('resultsPct').textContent = pct + '%';
+  document.getElementById('resultsLabel').textContent = gradeText;
+  document.getElementById('resultsHeadline').textContent =
+    `${data.score} out of ${data.total} correct`;
+  document.getElementById('resultsSubline').textContent =
+    pct >= 70 ? 'Great work! Keep it up.' :
+    pct >= 50 ? 'Good effort — review the explanations below.' :
+    'Don\'t worry — read the explanations and try again!';
+
+  // Store results for review
+  window._lastResults = data.results;
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+function showReview() {
+  const results = window._lastResults;
+  if (!results) return;
+  const area = document.getElementById('reviewArea');
+  area.innerHTML = results.map((r, i) => `
+    <div class="review-card ${r.is_correct ? 'review-correct' : 'review-wrong'}">
+      <div class="review-header">
+        <span class="review-q-num">Q${i+1}</span>
+        <span class="review-status">
+          ${r.is_correct
+            ? '<i class="fa-solid fa-circle-check text-success me-1"></i>Correct'
+            : '<i class="fa-solid fa-circle-xmark text-danger me-1"></i>Incorrect'}
+        </span>
+        <span class="review-topic-tag">${r.topic || ''}</span>
+      </div>
+      <div class="review-question">${r.question}</div>
+      ${!r.is_correct ? `
+        <div class="review-answer-row">
+          <span class="review-answer-label wrong-label">Your answer:</span>
+          <span class="text-danger">${r.options[r.your_answer] || '—'}</span>
+        </div>
+        <div class="review-answer-row">
+          <span class="review-answer-label correct-label">Correct answer:</span>
+          <span class="text-success">${r.options[r.correct_answer]}</span>
+        </div>
+      ` : `
+        <div class="review-answer-row">
+          <span class="review-answer-label correct-label">Your answer:</span>
+          <span class="text-success">${r.options[r.your_answer]}</span>
+        </div>
+      `}
+      <div class="review-explanation">
+        <i class="fa-solid fa-circle-info me-2 text-info"></i>${r.explanation}
+      </div>
+    </div>`).join('');
+  area.classList.remove('d-none');
+  area.scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function resetQuiz() {
+  document.getElementById('quizArea').classList.add('d-none');
+  document.getElementById('resultsArea').classList.add('d-none');
+  document.getElementById('generatorPanel').classList.remove('d-none');
+  currentQuestions = [];
+  currentQuizId = null;
+  userAnswers = [];
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+function showLoading(show) {
+  document.getElementById('quizLoading').classList.toggle('d-none', !show);
+  if (show) {
+    document.getElementById('quizArea').classList.add('d-none');
+    document.getElementById('resultsArea').classList.add('d-none');
+    document.getElementById('generatorPanel').classList.add('d-none');
+  }
+}
+</script>
+{% endblock %}

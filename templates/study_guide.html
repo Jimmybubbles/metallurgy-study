@@ -1,0 +1,240 @@
+{% extends "base.html" %}
+{% block title %}Study Guide — Year {{ active_year }} | MetallurgyStudy{% endblock %}
+
+{% block content %}
+<div class="container-fluid px-3 px-md-4 py-4">
+
+  <!-- Year Tabs -->
+  <div class="study-tabs-wrapper mb-4">
+    <ul class="nav study-year-tabs" id="yearTabs">
+      {% for year_key, year_data in curriculum.years.items() %}
+      <li class="nav-item">
+        <a class="study-year-tab {% if year_key|int == active_year %}active{% endif %}"
+           href="{{ url_for('study_guide', year=year_key) }}"
+           style="--tab-color: {{ year_data.color }};">
+          <span class="tab-year-num">Year {{ year_key }}</span>
+          <span class="tab-year-label d-none d-md-inline">{{ year_data.title.split(':')[1].strip() }}</span>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+
+  <!-- Active Year Header -->
+  {% set yr = curriculum.years[active_year|string] %}
+  <div class="year-header mb-4" style="border-left: 5px solid {{ yr.color }};">
+    <div class="d-flex align-items-center gap-3">
+      <i class="fa-solid {{ yr.icon }} fa-2x" style="color: {{ yr.color }};"></i>
+      <div>
+        <h1 class="year-header-title mb-0">{{ yr.title }}</h1>
+        <p class="year-header-subtitle mb-0">{{ yr.subtitle }}</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Topics -->
+  <div class="row g-0" id="topicsContainer">
+    <!-- Sidebar: topic list -->
+    <div class="col-lg-3 mb-3 mb-lg-0">
+      <div class="topic-sidebar" id="topicSidebar">
+        <div class="topic-sidebar-header">Topics</div>
+        {% for topic in yr.topics %}
+        <a class="topic-sidebar-item {% if loop.first %}active{% endif %}"
+           data-topic-id="{{ topic.id }}"
+           href="#"
+           onclick="showTopic('{{ topic.id }}', this); return false;">
+          <i class="fa-solid fa-circle-dot me-2" style="color: {{ yr.color }};"></i>
+          <div>
+            <div class="topic-sidebar-title">{{ topic.title }}</div>
+            <div class="topic-sidebar-weeks">{{ topic.weeks }}</div>
+          </div>
+        </a>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- Main content area -->
+    <div class="col-lg-9 ps-lg-4">
+      {% for topic in yr.topics %}
+      <div class="topic-content-panel {% if not loop.first %}d-none{% endif %}"
+           id="panel-{{ topic.id }}">
+
+        <!-- Topic Header -->
+        <div class="topic-content-header">
+          <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+            <div>
+              <h2 class="topic-content-title">{{ topic.title }}</h2>
+              <div class="d-flex gap-2 flex-wrap mt-1">
+                <span class="badge badge-weeks">{{ topic.weeks }}</span>
+                <span class="badge badge-field">{{ topic.field }}</span>
+              </div>
+            </div>
+            <a href="{{ url_for('quiz') }}?year={{ active_year }}&topic={{ topic.title }}"
+               class="btn btn-sm btn-outline-warning">
+              <i class="fa-solid fa-circle-question me-1"></i>Quiz this topic
+            </a>
+          </div>
+          <p class="topic-description mt-3">{{ topic.description }}</p>
+        </div>
+
+        <div class="row g-3 mt-1">
+          <!-- Subtopics -->
+          <div class="col-md-6">
+            <div class="topic-box">
+              <div class="topic-box-header" style="color: {{ yr.color }};">
+                <i class="fa-solid fa-list-ul me-2"></i>Subtopics Covered
+              </div>
+              <ul class="subtopic-list">
+                {% for sub in topic.subtopics %}
+                <li><i class="fa-solid fa-chevron-right me-2" style="color: {{ yr.color }};"></i>{{ sub }}</li>
+                {% endfor %}
+              </ul>
+            </div>
+          </div>
+
+          <!-- Key Concepts -->
+          <div class="col-md-6">
+            <div class="topic-box">
+              <div class="topic-box-header" style="color: {{ yr.color }};">
+                <i class="fa-solid fa-lightbulb me-2"></i>Key Concepts
+              </div>
+              <div class="key-concepts-list">
+                {% for concept in topic.key_concepts %}
+                <div class="key-concept-item">
+                  <i class="fa-solid fa-star me-2" style="color: #f39c12;"></i>
+                  {{ concept }}
+                </div>
+                {% endfor %}
+              </div>
+            </div>
+          </div>
+
+          <!-- Study Tip -->
+          <div class="col-12">
+            <div class="study-tip-box">
+              <div class="study-tip-header">
+                <i class="fa-solid fa-graduation-cap me-2"></i>Study Tip
+              </div>
+              <p class="study-tip-text">{{ topic.study_tips }}</p>
+            </div>
+          </div>
+
+          <!-- Related Diagrams -->
+          {% if topic.related_diagrams %}
+          <div class="col-12">
+            <div class="topic-box">
+              <div class="topic-box-header" style="color: {{ yr.color }};">
+                <i class="fa-solid fa-diagram-project me-2"></i>Related Diagrams
+              </div>
+              <div class="d-flex flex-wrap gap-2">
+                {% for diag in topic.related_diagrams %}
+                <a href="{{ url_for('diagrams') }}#{{ diag }}"
+                   class="btn btn-sm btn-outline-secondary">
+                  <i class="fa-solid fa-arrow-up-right-from-square me-1"></i>
+                  {{ diag | replace('-', ' ') | title }}
+                </a>
+                {% endfor %}
+              </div>
+            </div>
+          </div>
+          {% endif %}
+
+          <!-- Quick Quiz Prompt -->
+          <div class="col-12">
+            <div class="quick-quiz-banner">
+              <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+                <div>
+                  <i class="fa-solid fa-robot me-2 text-warning"></i>
+                  <strong>Test yourself on {{ topic.title }}</strong>
+                  <span class="text-muted ms-2 d-none d-md-inline">— AI generates questions tailored to this topic</span>
+                </div>
+                <button class="btn btn-warning btn-sm"
+                        onclick="quickQuiz({{ active_year }}, '{{ topic.title }}')">
+                  <i class="fa-solid fa-wand-magic-sparkles me-1"></i>Generate Quiz
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+
+</div>
+
+<!-- Quick Quiz Modal -->
+<div class="modal fade" id="quickQuizModal" tabindex="-1">
+  <div class="modal-dialog modal-xl">
+    <div class="modal-content modal-dark">
+      <div class="modal-header">
+        <h5 class="modal-title"><i class="fa-solid fa-circle-question me-2 text-warning"></i>Quick Topic Quiz</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body" id="quickQuizBody">
+        <div class="text-center py-5">
+          <div class="spinner-border text-warning" style="width:3rem;height:3rem;"></div>
+          <p class="mt-3">Generating questions with Claude AI...</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+function showTopic(topicId, el) {
+  document.querySelectorAll('.topic-content-panel').forEach(p => p.classList.add('d-none'));
+  document.querySelectorAll('.topic-sidebar-item').forEach(i => i.classList.remove('active'));
+  document.getElementById('panel-' + topicId).classList.remove('d-none');
+  el.classList.add('active');
+  // On mobile, scroll to content
+  if (window.innerWidth < 992) {
+    document.getElementById('panel-' + topicId).scrollIntoView({behavior: 'smooth', block: 'start'});
+  }
+}
+
+async function quickQuiz(year, topic) {
+  const modal = new bootstrap.Modal(document.getElementById('quickQuizModal'));
+  modal.show();
+  document.getElementById('quickQuizBody').innerHTML = `
+    <div class="text-center py-5">
+      <div class="spinner-border text-warning" style="width:3rem;height:3rem;"></div>
+      <p class="mt-3">Generating 5 questions on "${topic}" with Claude AI...</p>
+    </div>`;
+
+  try {
+    const res = await fetch('/api/generate-quiz', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({year, topic, num_questions: 5}),
+    });
+    const data = await res.json();
+    if (data.error) throw new Error(data.error);
+
+    // Redirect to quiz page with the quiz loaded
+    sessionStorage.setItem('loadedQuiz', JSON.stringify({
+      questions: data.questions,
+      quiz_id: data.quiz_id,
+      topic,
+      year,
+    }));
+    window.location.href = '/quiz';
+  } catch (err) {
+    document.getElementById('quickQuizBody').innerHTML = `
+      <div class="alert alert-danger m-3">
+        <i class="fa-solid fa-triangle-exclamation me-2"></i>
+        ${err.message}<br><small>Check that ANTHROPIC_API_KEY is set in your .env file.</small>
+      </div>`;
+  }
+}
+
+// Handle ?year and ?topic from URL
+const params = new URLSearchParams(window.location.search);
+if (params.get('topic')) {
+  quickQuiz(params.get('year') || 1, params.get('topic'));
+}
+</script>
+{% endblock %}
