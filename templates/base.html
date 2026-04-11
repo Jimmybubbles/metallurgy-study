@@ -76,6 +76,13 @@
         </li>
 
         <li class="nav-item">
+          <a class="nav-link {% if request.endpoint == 'study_notes' %}active{% endif %}"
+             href="{{ url_for('study_notes') }}">
+            <i class="fa-solid fa-book-bookmark me-1"></i>Study Notes
+          </a>
+        </li>
+
+        <li class="nav-item">
           <a class="nav-link {% if request.endpoint == 'notes' %}active{% endif %}"
              href="{{ url_for('notes') }}">
             <i class="fa-solid fa-file-lines me-1"></i>My Notes
@@ -127,7 +134,8 @@
         <a href="{{ url_for('study_guide', year=1) }}" class="footer-link me-3">Study</a>
         <a href="{{ url_for('quiz') }}" class="footer-link me-3">Quiz</a>
         <a href="{{ url_for('diagrams') }}" class="footer-link me-3">Diagrams</a>
-        <a href="{{ url_for('notes') }}" class="footer-link">Notes</a>
+        <a href="{{ url_for('study_notes') }}" class="footer-link me-3">Study Notes</a>
+        <a href="{{ url_for('notes') }}" class="footer-link">My Notes</a>
       </div>
     </div>
   </div>

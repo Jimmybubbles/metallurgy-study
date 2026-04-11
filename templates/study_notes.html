@@ -1,0 +1,159 @@
+{% extends "base.html" %}
+{% block title %}Study Notes | MetallurgyStudy{% endblock %}
+
+{% block content %}
+<div class="container-fluid px-3 px-md-4 py-4" style="max-width: 1000px;">
+
+  <div class="page-header mb-4">
+    <h1 class="page-title">
+      <i class="fa-solid fa-book-bookmark me-2 text-warning"></i>Study Notes
+    </h1>
+    <p class="page-subtitle">Your uploaded markdown notes organised by year. Click any note to read it inline.</p>
+  </div>
+
+  <!-- Year Tabs -->
+  <div class="study-tabs-wrapper mb-4">
+    <ul class="nav study-year-tabs">
+      {% for year_key, year_data in curriculum.years.items() %}
+      <li class="nav-item">
+        <a class="study-year-tab {% if year_key|int == active_year %}active{% endif %}"
+           href="{{ url_for('study_notes', year=year_key) }}"
+           style="--tab-color: {{ year_data.color }};">
+          <span class="tab-year-num">Year {{ year_key }}</span>
+          <span class="tab-year-label d-none d-md-inline">{{ year_data.title.split(':')[1].strip() }}</span>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+
+  <!-- Year Header -->
+  {% set yr = curriculum.years[active_year|string] %}
+  <div class="year-header mb-4" style="border-left: 5px solid {{ yr.color }};">
+    <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+      <div class="d-flex align-items-center gap-3">
+        <i class="fa-solid {{ yr.icon }} fa-2x" style="color: {{ yr.color }};"></i>
+        <div>
+          <h2 class="year-header-title mb-0">{{ yr.title }}</h2>
+          <p class="year-header-subtitle mb-0">{{ yr.subtitle }}</p>
+        </div>
+      </div>
+      <a href="{{ url_for('notes') }}" class="btn btn-sm btn-outline-success">
+        <i class="fa-solid fa-upload me-1"></i>Upload Notes
+      </a>
+    </div>
+  </div>
+
+  <!-- Notes Accordion -->
+  {% set year_notes = notes_by_year[active_year] %}
+  {% if year_notes %}
+    <div class="sn-accordion" id="notesAccordion">
+      {% for note in year_notes %}
+      <div class="sn-item" id="sn-{{ note.id }}">
+        <div class="sn-header" onclick="toggleNote('{{ note.id }}')">
+          <div class="sn-header-left">
+            {% set ext = note.original_name.rsplit('.', 1)[-1].lower() %}
+            {% if ext == 'md' %}
+              <i class="fa-brands fa-markdown text-warning me-2"></i>
+            {% elif ext == 'pdf' %}
+              <i class="fa-solid fa-file-pdf text-danger me-2"></i>
+            {% elif ext in ['png','jpg','jpeg'] %}
+              <i class="fa-solid fa-file-image text-info me-2"></i>
+            {% else %}
+              <i class="fa-solid fa-file-lines text-success me-2"></i>
+            {% endif %}
+            <span class="sn-title">{{ note.original_name }}</span>
+            {% if note.topic %}
+              <span class="sn-topic-tag">{{ note.topic }}</span>
+            {% endif %}
+          </div>
+          <div class="sn-header-right">
+            <span class="sn-date">{{ note.upload_date[:10] }}</span>
+            <i class="fa-solid fa-chevron-down sn-chevron" id="chevron-{{ note.id }}"></i>
+          </div>
+        </div>
+
+        <div class="sn-body d-none" id="body-{{ note.id }}">
+          {% if ext == 'md' %}
+            <div class="sn-loading text-center py-4 d-none" id="loading-{{ note.id }}">
+              <div class="spinner-border text-warning spinner-border-sm me-2"></div>
+              <span class="text-muted">Loading note...</span>
+            </div>
+            <div class="md-body sn-content" id="content-{{ note.id }}"></div>
+          {% elif ext in ['png','jpg','jpeg'] %}
+            <div class="text-center p-3">
+              <img src="" id="content-{{ note.id }}" style="max-width:100%; border-radius:8px;" />
+            </div>
+          {% else %}
+            <div class="sn-non-md p-4">
+              <p class="text-muted">This file type can't be previewed inline.</p>
+              <a href="{{ url_for('download_note', note_id=note.id) }}"
+                 class="btn btn-sm btn-outline-success">
+                <i class="fa-solid fa-download me-1"></i>Download to view
+              </a>
+            </div>
+          {% endif %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+  {% else %}
+    <div class="text-center py-5">
+      <i class="fa-solid fa-folder-open fa-4x mb-3" style="opacity:0.25; color: {{ yr.color }};"></i>
+      <h5 class="text-muted">No notes for Year {{ active_year }} yet</h5>
+      <p class="text-muted small">Upload your notes on the My Notes page and set the year to Year {{ active_year }}</p>
+      <a href="{{ url_for('notes') }}" class="btn btn-success mt-2">
+        <i class="fa-solid fa-upload me-2"></i>Upload Notes
+      </a>
+    </div>
+  {% endif %}
+
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="https://cdn.jsdelivr.net/npm/marked@4.3.0/marked.min.js"></script>
+<script>
+const loadedNotes = {};
+
+async function toggleNote(noteId) {
+  const body = document.getElementById('body-' + noteId);
+  const chevron = document.getElementById('chevron-' + noteId);
+  const isOpen = !body.classList.contains('d-none');
+
+  // Close all others
+  document.querySelectorAll('.sn-body').forEach(b => b.classList.add('d-none'));
+  document.querySelectorAll('.sn-chevron').forEach(c => c.classList.remove('open'));
+  document.querySelectorAll('.sn-header').forEach(h => h.classList.remove('active'));
+
+  if (isOpen) return; // was open, now closed — done
+
+  // Open this one
+  body.classList.remove('d-none');
+  chevron.classList.add('open');
+  document.querySelector(`#sn-${noteId} .sn-header`).classList.add('active');
+
+  // Only fetch md content once
+  const contentEl = document.getElementById('content-' + noteId);
+  if (contentEl && contentEl.dataset.loaded) return;
+
+  const loadingEl = document.getElementById('loading-' + noteId);
+  if (!contentEl || contentEl.tagName === 'IMG') return; // image or non-md
+
+  if (loadingEl) loadingEl.classList.remove('d-none');
+
+  try {
+    const res = await fetch(`/notes/view/${noteId}`);
+    const data = await res.json();
+    if (data.error) throw new Error(data.error);
+    contentEl.innerHTML = marked.parse(data.content);
+    contentEl.dataset.loaded = '1';
+  } catch (err) {
+    contentEl.innerHTML = `<div class="alert alert-danger m-3">${err.message}</div>`;
+  } finally {
+    if (loadingEl) loadingEl.classList.add('d-none');
+  }
+}
+</script>
+{% endblock %}

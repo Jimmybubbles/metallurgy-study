@@ -327,6 +327,29 @@ def notes():
     return render_template('notes.html', notes=all_notes, curriculum=curriculum)
 
 
+@app.route('/study-notes')
+@app.route('/study-notes/<int:year>')
+def study_notes(year=1):
+    if year < 1 or year > 4:
+        year = 1
+    db = get_db()
+    all_notes = db.execute(
+        'SELECT * FROM notes ORDER BY upload_date DESC'
+    ).fetchall()
+    db.close()
+    # Group notes by year
+    notes_by_year = {1: [], 2: [], 3: [], 4: []}
+    for note in all_notes:
+        y = int(note['year']) if note['year'] else 1
+        if y in notes_by_year:
+            notes_by_year[y].append(note)
+    curriculum = load_curriculum()
+    return render_template('study_notes.html',
+                           notes_by_year=notes_by_year,
+                           active_year=year,
+                           curriculum=curriculum)
+
+
 @app.route('/notes/upload', methods=['POST'])
 def upload_notes():
     if 'file' not in request.files:
