@@ -206,11 +206,13 @@ document.querySelectorAll('.notes-filter-btn').forEach(btn => {
 });
 
 async function viewNote(noteId, name) {
+  console.log('viewNote called', noteId, name);
   document.getElementById('noteViewerTitle').textContent = name;
   document.getElementById('noteViewerContent').innerHTML =
     '<div class="text-center py-4"><div class="spinner-border text-warning"></div></div>';
   const modal = new bootstrap.Modal(document.getElementById('noteViewerModal'));
   modal.show();
+  console.log('modal shown');
 
   const res = await fetch(`/notes/view/${noteId}`);
   const data = await res.json();
@@ -222,5 +224,5 @@ async function viewNote(noteId, name) {
   document.getElementById('noteViewerContent').innerHTML = marked.parse(data.content);
 }
 </script>
-<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/marked@4.3.0/marked.min.js"></script>
 {% endblock %}
