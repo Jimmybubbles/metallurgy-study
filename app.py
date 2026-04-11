@@ -355,6 +355,20 @@ def upload_notes():
     return redirect(url_for('notes'))
 
 
+@app.route('/notes/view/<note_id>')
+def view_note(note_id):
+    db = get_db()
+    note = db.execute('SELECT * FROM notes WHERE id = ?', (note_id,)).fetchone()
+    db.close()
+    if note:
+        filepath = os.path.join(app.config['UPLOAD_FOLDER'], note['filename'])
+        if os.path.exists(filepath):
+            with open(filepath, 'r', encoding='utf-8') as f:
+                content = f.read()
+            return jsonify({'content': content, 'name': note['original_name']})
+    return jsonify({'error': 'File not found'}), 404
+
+
 @app.route('/notes/download/<note_id>')
 def download_note(note_id):
     db = get_db()

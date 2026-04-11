@@ -80,14 +80,16 @@
       {% for note in notes %}
       <div class="col-md-6 col-lg-4 note-item" data-year="{{ note.year }}">
         <div class="note-card">
+          {% set ext = note.original_name.rsplit('.', 1)[-1].lower() %}
           <div class="note-card-icon">
-            {% set ext = note.original_name.rsplit('.', 1)[-1].lower() %}
             {% if ext == 'pdf' %}
               <i class="fa-solid fa-file-pdf text-danger"></i>
             {% elif ext in ['png', 'jpg', 'jpeg'] %}
               <i class="fa-solid fa-file-image text-info"></i>
             {% elif ext in ['doc', 'docx'] %}
               <i class="fa-solid fa-file-word text-primary"></i>
+            {% elif ext == 'md' %}
+              <i class="fa-brands fa-markdown text-warning"></i>
             {% else %}
               <i class="fa-solid fa-file-lines text-success"></i>
             {% endif %}
@@ -108,6 +110,12 @@
             <div class="note-date text-muted">{{ note.upload_date[:10] }}</div>
           </div>
           <div class="note-card-actions">
+            {% if ext == 'md' %}
+            <button class="btn btn-sm btn-outline-warning" title="View"
+                    onclick="viewNote('{{ note.id }}', '{{ note.original_name }}')">
+              <i class="fa-solid fa-eye"></i>
+            </button>
+            {% endif %}
             <a href="{{ url_for('download_note', note_id=note.id) }}"
                class="btn btn-sm btn-outline-success" title="Download">
               <i class="fa-solid fa-download"></i>
@@ -135,6 +143,24 @@
 
 </div>
 {% endblock %}
+
+<!-- Markdown Viewer Modal -->
+<div class="modal fade" id="noteViewerModal" tabindex="-1">
+  <div class="modal-dialog modal-xl modal-dialog-scrollable">
+    <div class="modal-content modal-dark">
+      <div class="modal-header">
+        <h5 class="modal-title">
+          <i class="fa-brands fa-markdown me-2 text-warning"></i>
+          <span id="noteViewerTitle"></span>
+        </h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div id="noteViewerContent" class="md-body"></div>
+      </div>
+    </div>
+  </div>
+</div>
 
 {% block extra_scripts %}
 <script>
@@ -178,5 +204,23 @@ document.querySelectorAll('.notes-filter-btn').forEach(btn => {
     });
   });
 });
+
+async function viewNote(noteId, name) {
+  document.getElementById('noteViewerTitle').textContent = name;
+  document.getElementById('noteViewerContent').innerHTML =
+    '<div class="text-center py-4"><div class="spinner-border text-warning"></div></div>';
+  const modal = new bootstrap.Modal(document.getElementById('noteViewerModal'));
+  modal.show();
+
+  const res = await fetch(`/notes/view/${noteId}`);
+  const data = await res.json();
+  if (data.error) {
+    document.getElementById('noteViewerContent').innerHTML =
+      `<div class="alert alert-danger">${data.error}</div>`;
+    return;
+  }
+  document.getElementById('noteViewerContent').innerHTML = marked.parse(data.content);
+}
 </script>
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 {% endblock %}
