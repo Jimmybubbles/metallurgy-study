@@ -24,11 +24,11 @@
           <div class="drop-zone" id="dropZone"
                onclick="document.getElementById('fileInput').click()">
             <input type="file" id="fileInput" name="file" class="d-none"
-                   accept=".txt,.pdf,.png,.jpg,.jpeg,.doc,.docx"
+                   accept=".txt,.pdf,.png,.jpg,.jpeg,.doc,.docx,.md"
                    onchange="handleFileSelect(this)" />
             <i class="fa-solid fa-file-arrow-up fa-3x mb-2" style="color:#27ae60; opacity:0.7;"></i>
             <div class="drop-zone-text">Drag &amp; drop or click to select a file</div>
-            <div class="drop-zone-hint">PDF, TXT, DOCX, PNG, JPG — max 16 MB</div>
+            <div class="drop-zone-hint">PDF, TXT, DOCX, PNG, JPG, MD — max 16 MB</div>
             <div class="drop-zone-filename d-none" id="selectedFilename"></div>
           </div>
         </div>
