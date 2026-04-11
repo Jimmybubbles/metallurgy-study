@@ -4,8 +4,11 @@ import sqlite3
 import uuid
 from datetime import datetime, date
 
+import cloudinary
+import cloudinary.uploader
+import cloudinary.api
 from flask import (Flask, render_template, request, redirect, url_for,
-                   jsonify, flash, send_from_directory)
+                   jsonify, flash)
 from werkzeug.utils import secure_filename
 from dotenv import load_dotenv
 
@@ -13,12 +16,20 @@ load_dotenv()
 
 app = Flask(__name__)
 app.secret_key = os.environ.get('SECRET_KEY', 'metallurgy-study-dev-key')
-app.config['UPLOAD_FOLDER'] = 'uploads'
 app.config['MAX_CONTENT_LENGTH'] = 16 * 1024 * 1024  # 16 MB
 ALLOWED_EXTENSIONS = {'txt', 'pdf', 'png', 'jpg', 'jpeg', 'doc', 'docx', 'md'}
 
-os.makedirs('uploads', exist_ok=True)
 os.makedirs('data', exist_ok=True)
+
+# ---------------------------------------------------------------------------
+# Cloudinary config
+# ---------------------------------------------------------------------------
+cloudinary.config(
+    cloud_name=os.environ.get('CLOUDINARY_CLOUD_NAME'),
+    api_key=os.environ.get('CLOUDINARY_API_KEY'),
+    api_secret=os.environ.get('CLOUDINARY_API_SECRET'),
+    secure=True,
+)
 
 # ---------------------------------------------------------------------------
 # Database helpers
@@ -328,9 +339,18 @@ def upload_notes():
         return redirect(url_for('notes'))
 
     if file and allowed_file(file.filename):
-        filename = secure_filename(file.filename)
-        unique_filename = f"{uuid.uuid4()}_{filename}"
-        file.save(os.path.join(app.config['UPLOAD_FOLDER'], unique_filename))
+        original_name = secure_filename(file.filename)
+        public_id = f"metallurgy_notes/{uuid.uuid4()}_{original_name}"
+
+        # Upload to Cloudinary as a raw file
+        result = cloudinary.uploader.upload(
+            file,
+            public_id=public_id,
+            resource_type='raw',
+            use_filename=False,
+        )
+        cloudinary_url = result['secure_url']
+        cloudinary_public_id = result['public_id']
 
         db = get_db()
         db.execute(
@@ -338,8 +358,8 @@ def upload_notes():
             'VALUES (?, ?, ?, ?, ?, ?, ?)',
             (
                 str(uuid.uuid4()),
-                unique_filename,
-                filename,
+                cloudinary_public_id,   # store public_id as filename
+                original_name,
                 datetime.now().strftime('%Y-%m-%d %H:%M'),
                 request.form.get('topic', ''),
                 request.form.get('year', 1),
@@ -350,7 +370,7 @@ def upload_notes():
         db.close()
         flash('Notes uploaded successfully!', 'success')
     else:
-        flash('File type not allowed. Accepted: txt, pdf, png, jpg, doc, docx', 'error')
+        flash('File type not allowed. Accepted: txt, pdf, png, jpg, doc, docx, md', 'error')
 
     return redirect(url_for('notes'))
 
@@ -360,13 +380,18 @@ def view_note(note_id):
     db = get_db()
     note = db.execute('SELECT * FROM notes WHERE id = ?', (note_id,)).fetchone()
     db.close()
-    if note:
-        filepath = os.path.join(app.config['UPLOAD_FOLDER'], note['filename'])
-        if os.path.exists(filepath):
-            with open(filepath, 'r', encoding='utf-8') as f:
-                content = f.read()
-            return jsonify({'content': content, 'name': note['original_name']})
-    return jsonify({'error': 'File not found'}), 404
+    if not note:
+        return jsonify({'error': 'File not found'}), 404
+
+    # Fetch raw content from Cloudinary
+    import urllib.request
+    url = cloudinary.utils.cloudinary_url(note['filename'], resource_type='raw')[0]
+    try:
+        with urllib.request.urlopen(url) as resp:
+            content = resp.read().decode('utf-8')
+        return jsonify({'content': content, 'name': note['original_name']})
+    except Exception as e:
+        return jsonify({'error': str(e)}), 500
 
 
 @app.route('/notes/download/<note_id>')
@@ -375,12 +400,8 @@ def download_note(note_id):
     note = db.execute('SELECT * FROM notes WHERE id = ?', (note_id,)).fetchone()
     db.close()
     if note:
-        return send_from_directory(
-            app.config['UPLOAD_FOLDER'],
-            note['filename'],
-            as_attachment=True,
-            download_name=note['original_name'],
-        )
+        url = cloudinary.utils.cloudinary_url(note['filename'], resource_type='raw')[0]
+        return redirect(url)
     return 'File not found', 404
 
 
@@ -389,9 +410,10 @@ def delete_note(note_id):
     db = get_db()
     note = db.execute('SELECT * FROM notes WHERE id = ?', (note_id,)).fetchone()
     if note:
-        filepath = os.path.join(app.config['UPLOAD_FOLDER'], note['filename'])
-        if os.path.exists(filepath):
-            os.remove(filepath)
+        try:
+            cloudinary.uploader.destroy(note['filename'], resource_type='raw')
+        except Exception:
+            pass
         db.execute('DELETE FROM notes WHERE id = ?', (note_id,))
         db.commit()
         flash('Note deleted', 'success')
