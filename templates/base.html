@@ -17,7 +17,7 @@
 <body>
 
 <!-- Navbar -->
-<nav class="navbar navbar-expand-lg navbar-dark sticky-top" id="mainNav">
+<nav class="navbar navbar-dark sticky-top" id="mainNav">
   <div class="container-fluid px-3">
     <a class="navbar-brand d-flex align-items-center gap-2" href="{{ url_for('index') }}">
       <div class="brand-icon">
@@ -26,79 +26,101 @@
       <span class="brand-text">MetallurgyStudy</span>
     </a>
 
-    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+    <!-- Desktop nav links -->
+    <div class="d-none d-lg-flex align-items-center gap-1">
+      <a class="nav-link {% if request.endpoint == 'index' %}active{% endif %}" href="{{ url_for('index') }}">
+        <i class="fa-solid fa-house me-1"></i>Home
+      </a>
+      <div class="nav-item dropdown">
+        <a class="nav-link dropdown-toggle {% if request.endpoint == 'study_guide' %}active{% endif %}"
+           href="#" data-bs-toggle="dropdown">
+          <i class="fa-solid fa-book-open me-1"></i>Study Guide
+        </a>
+        <ul class="dropdown-menu dropdown-menu-dark">
+          <li><a class="dropdown-item" href="{{ url_for('study_guide', year=1) }}"><span class="badge me-2" style="background:#27ae60">Y1</span>Foundations</a></li>
+          <li><a class="dropdown-item" href="{{ url_for('study_guide', year=2) }}"><span class="badge me-2" style="background:#2980b9">Y2</span>Core Engineering</a></li>
+          <li><a class="dropdown-item" href="{{ url_for('study_guide', year=3) }}"><span class="badge me-2" style="background:#8e44ad">Y3</span>Applied Metallurgy</a></li>
+          <li><a class="dropdown-item" href="{{ url_for('study_guide', year=4) }}"><span class="badge me-2" style="background:#c0392b">Y4</span>Advanced & Industry</a></li>
+        </ul>
+      </div>
+      <a class="nav-link {% if request.endpoint == 'quiz' %}active{% endif %}" href="{{ url_for('quiz') }}">
+        <i class="fa-solid fa-circle-question me-1"></i>Quiz
+      </a>
+      <a class="nav-link {% if request.endpoint == 'diagrams' %}active{% endif %}" href="{{ url_for('diagrams') }}">
+        <i class="fa-solid fa-diagram-project me-1"></i>Diagrams
+      </a>
+      <a class="nav-link {% if request.endpoint == 'study_notes' %}active{% endif %}" href="{{ url_for('study_notes') }}">
+        <i class="fa-solid fa-book-bookmark me-1"></i>Study Notes
+      </a>
+      <a class="nav-link {% if request.endpoint == 'notes' %}active{% endif %}" href="{{ url_for('notes') }}">
+        <i class="fa-solid fa-file-lines me-1"></i>My Notes
+      </a>
+      <span class="nav-formula-badge ms-2">
+        <i class="fa-solid fa-flask-vial me-1"></i>ΔG = ΔH − TΔS
+      </span>
+    </div>
+
+    <!-- Mobile hamburger -->
+    <button class="navbar-toggler border-0 d-lg-none" type="button"
+            data-bs-toggle="offcanvas" data-bs-target="#mobileNav">
       <span class="navbar-toggler-icon"></span>
     </button>
-
-    <div class="collapse navbar-collapse" id="navMenu">
-      <ul class="navbar-nav me-auto ms-3 gap-1">
-        <li class="nav-item">
-          <a class="nav-link {% if request.endpoint == 'index' %}active{% endif %}"
-             href="{{ url_for('index') }}">
-            <i class="fa-solid fa-house me-1"></i>Home
-          </a>
-        </li>
-
-        <!-- Study Guide Dropdown -->
-        <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle {% if request.endpoint == 'study_guide' %}active{% endif %}"
-             href="#" data-bs-toggle="dropdown">
-            <i class="fa-solid fa-book-open me-1"></i>Study Guide
-          </a>
-          <ul class="dropdown-menu dropdown-menu-dark">
-            <li><a class="dropdown-item" href="{{ url_for('study_guide', year=1) }}">
-              <span class="badge me-2" style="background:#27ae60">Y1</span>Foundations
-            </a></li>
-            <li><a class="dropdown-item" href="{{ url_for('study_guide', year=2) }}">
-              <span class="badge me-2" style="background:#2980b9">Y2</span>Core Engineering
-            </a></li>
-            <li><a class="dropdown-item" href="{{ url_for('study_guide', year=3) }}">
-              <span class="badge me-2" style="background:#8e44ad">Y3</span>Applied Metallurgy
-            </a></li>
-            <li><a class="dropdown-item" href="{{ url_for('study_guide', year=4) }}">
-              <span class="badge me-2" style="background:#c0392b">Y4</span>Advanced & Industry
-            </a></li>
-          </ul>
-        </li>
-
-        <li class="nav-item">
-          <a class="nav-link {% if request.endpoint == 'quiz' %}active{% endif %}"
-             href="{{ url_for('quiz') }}">
-            <i class="fa-solid fa-circle-question me-1"></i>Quiz
-          </a>
-        </li>
-
-        <li class="nav-item">
-          <a class="nav-link {% if request.endpoint == 'diagrams' %}active{% endif %}"
-             href="{{ url_for('diagrams') }}">
-            <i class="fa-solid fa-diagram-project me-1"></i>Diagrams
-          </a>
-        </li>
-
-        <li class="nav-item">
-          <a class="nav-link {% if request.endpoint == 'study_notes' %}active{% endif %}"
-             href="{{ url_for('study_notes') }}">
-            <i class="fa-solid fa-book-bookmark me-1"></i>Study Notes
-          </a>
-        </li>
-
-        <li class="nav-item">
-          <a class="nav-link {% if request.endpoint == 'notes' %}active{% endif %}"
-             href="{{ url_for('notes') }}">
-            <i class="fa-solid fa-file-lines me-1"></i>My Notes
-          </a>
-        </li>
-      </ul>
-
-      <!-- Quick formula search badge -->
-      <div class="d-none d-lg-flex align-items-center gap-2">
-        <span class="nav-formula-badge">
-          <i class="fa-solid fa-flask-vial me-1"></i>ΔG = ΔH − TΔS
-        </span>
-      </div>
-    </div>
   </div>
 </nav>
+
+<!-- Mobile Offcanvas Menu -->
+<div class="offcanvas offcanvas-end offcanvas-nav" tabindex="-1" id="mobileNav">
+  <div class="offcanvas-header">
+    <div class="d-flex align-items-center gap-2">
+      <div class="brand-icon"><i class="fa-solid fa-atom"></i></div>
+      <span class="brand-text">MetallurgyStudy</span>
+    </div>
+    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body d-flex flex-column">
+    <nav class="mobile-nav-links flex-grow-1">
+      <a class="mobile-nav-link {% if request.endpoint == 'index' %}active{% endif %}"
+         href="{{ url_for('index') }}" data-bs-dismiss="offcanvas">
+        <i class="fa-solid fa-house"></i>Home
+      </a>
+      <div class="mobile-nav-section">Study Guide</div>
+      <a class="mobile-nav-link ps-4 {% if request.endpoint == 'study_guide' %}active{% endif %}"
+         href="{{ url_for('study_guide', year=1) }}" data-bs-dismiss="offcanvas">
+        <span class="badge me-2" style="background:#27ae60">Y1</span>Foundations
+      </a>
+      <a class="mobile-nav-link ps-4" href="{{ url_for('study_guide', year=2) }}" data-bs-dismiss="offcanvas">
+        <span class="badge me-2" style="background:#2980b9">Y2</span>Core Engineering
+      </a>
+      <a class="mobile-nav-link ps-4" href="{{ url_for('study_guide', year=3) }}" data-bs-dismiss="offcanvas">
+        <span class="badge me-2" style="background:#8e44ad">Y3</span>Applied Metallurgy
+      </a>
+      <a class="mobile-nav-link ps-4" href="{{ url_for('study_guide', year=4) }}" data-bs-dismiss="offcanvas">
+        <span class="badge me-2" style="background:#c0392b">Y4</span>Advanced & Industry
+      </a>
+      <a class="mobile-nav-link {% if request.endpoint == 'quiz' %}active{% endif %}"
+         href="{{ url_for('quiz') }}" data-bs-dismiss="offcanvas">
+        <i class="fa-solid fa-circle-question"></i>Quiz
+      </a>
+      <a class="mobile-nav-link {% if request.endpoint == 'diagrams' %}active{% endif %}"
+         href="{{ url_for('diagrams') }}" data-bs-dismiss="offcanvas">
+        <i class="fa-solid fa-diagram-project"></i>Diagrams
+      </a>
+      <a class="mobile-nav-link {% if request.endpoint == 'study_notes' %}active{% endif %}"
+         href="{{ url_for('study_notes') }}" data-bs-dismiss="offcanvas">
+        <i class="fa-solid fa-book-bookmark"></i>Study Notes
+      </a>
+      <a class="mobile-nav-link {% if request.endpoint == 'notes' %}active{% endif %}"
+         href="{{ url_for('notes') }}" data-bs-dismiss="offcanvas">
+        <i class="fa-solid fa-file-lines"></i>My Notes
+      </a>
+    </nav>
+    <div class="mobile-nav-footer">
+      <span class="nav-formula-badge">
+        <i class="fa-solid fa-flask-vial me-1"></i>ΔG = ΔH − TΔS
+      </span>
+    </div>
+  </div>
+</div>
 
 <!-- Flash messages -->
 {% with messages = get_flashed_messages(with_categories=true) %}
